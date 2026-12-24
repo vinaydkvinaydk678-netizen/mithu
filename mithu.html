@@ -1,0 +1,746 @@
+<!DOCTYPE html>
+<html lang="kn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>ಸ್ವಾಗತ ಮಿಥು — ಹುಟ್ಟುಹಬ್ಬದ ಶುಭಾಶಯಗಳು</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Kannada:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    /* 60-30-10 Premium Palette Tokens */
+    :root {
+      --bg-obsidian: #0d0d12;     /* 60% dominant dark */
+      --bg-elevated: #17141c;
+      --crimson-main: #9b111e;    /* 30% secondary crimson red */
+      --crimson-bright: #c81e32;
+      --gold-accent: #f5c542;     /* 10% metallic gold */
+      --gold-muted: #d4af37;
+      --text-cream: #fff7e6;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100dvh;
+      width: 100%;
+      overflow-x: hidden;
+      font-family: "Noto Sans Kannada", system-ui, sans-serif;
+      background-color: var(--bg-obsidian);
+      color: var(--text-cream);
+    }
+
+    /* Night sky with subtle gold starfield */
+    .night-sky {
+      background:
+        radial-gradient(circle at 20% 15%, rgba(155, 17, 30, 0.26), transparent 45%),
+        radial-gradient(circle at 80% 25%, rgba(245, 197, 66, 0.14), transparent 42%),
+        linear-gradient(180deg, #0d0d12 0%, #140f16 55%, #0d0d12 100%);
+    }
+
+    .stars-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .star-dot {
+      position: absolute;
+      border-radius: 9999px;
+      background: var(--gold-accent);
+      opacity: 0.55;
+      animation: twinkle var(--dur, 3.2s) ease-in-out infinite;
+    }
+
+    @keyframes twinkle {
+      0%, 100% { opacity: 0.2; transform: scale(0.8); }
+      50% { opacity: 0.95; transform: scale(1.25); }
+    }
+
+    /* Premium 60-30-10 surfaces */
+    .panel-crimson {
+      background: linear-gradient(160deg, rgba(155, 17, 30, 0.34), rgba(23, 20, 28, 0.94));
+      border: 1.5px solid rgba(245, 197, 66, 0.45);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65), 0 0 28px rgba(245, 197, 66, 0.12);
+    }
+
+    .btn-gold {
+      background: linear-gradient(135deg, #f5c542 0%, #d4af37 55%, #f7dc7c 100%);
+      color: #0d0d12;
+      font-weight: 800;
+      box-shadow: 0 10px 26px rgba(245, 197, 66, 0.35);
+      transition: transform 0.16s ease, filter 0.16s ease;
+    }
+    .btn-gold:active {
+      transform: scale(0.96);
+      filter: brightness(0.95);
+    }
+
+    .btn-crimson {
+      background: linear-gradient(135deg, #c81e32 0%, #9b111e 100%);
+      color: #fff7e6;
+      border: 1.5px solid var(--gold-accent);
+      font-weight: 700;
+      box-shadow: 0 10px 24px rgba(155, 17, 30, 0.45);
+      transition: transform 0.16s ease;
+    }
+    .btn-crimson:active {
+      transform: scale(0.96);
+    }
+
+    /* 3D Gift Box with 60-30-10 (Black glow, Crimson body, Gold ribbons) */
+    .gift-stage {
+      perspective: 900px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 18px 0;
+    }
+
+    .gift-3d {
+      position: relative;
+      width: 164px;
+      height: 164px;
+      cursor: pointer;
+      animation: giftFloat 2.4s ease-in-out infinite;
+      touch-action: manipulation;
+    }
+
+    @keyframes giftFloat {
+      0%, 100% { transform: translateY(0px) rotate(-1.5deg); }
+      50% { transform: translateY(-10px) rotate(1.5deg); }
+    }
+
+    .gift-base {
+      position: absolute;
+      bottom: 0;
+      left: 10px;
+      width: 144px;
+      height: 112px;
+      border-radius: 14px;
+      background: linear-gradient(145deg, #c81e32, #7a0914);
+      border: 2px solid var(--gold-accent);
+      box-shadow: 0 18px 36px rgba(0, 0, 0, 0.7), 0 0 28px rgba(245, 197, 66, 0.28);
+      overflow: hidden;
+    }
+
+    .gift-base::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 26px;
+      height: 100%;
+      background: linear-gradient(180deg, #ffe28a, #d4af37);
+    }
+
+    .gift-lid {
+      position: absolute;
+      top: 24px;
+      left: 0;
+      width: 164px;
+      height: 38px;
+      border-radius: 12px;
+      background: linear-gradient(145deg, #db273b, #9b111e);
+      border: 2px solid var(--gold-accent);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.55);
+      transform-origin: left bottom;
+      transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.6s ease;
+    }
+
+    .gift-lid::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 28px;
+      height: 100%;
+      background: linear-gradient(180deg, #ffe28a, #d4af37);
+    }
+
+    .gift-bow {
+      position: absolute;
+      top: -4px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 38px;
+      filter: drop-shadow(0 4px 10px rgba(245, 197, 66, 0.55));
+      transition: transform 0.5s ease, opacity 0.5s ease;
+    }
+
+    .gift-3d.opened .gift-lid {
+      transform: translate(-38px, -74px) rotate(-32deg);
+      opacity: 0;
+    }
+    .gift-3d.opened .gift-bow {
+      transform: translate(-50%, -80px) scale(0.4);
+      opacity: 0;
+    }
+
+    /* Shooting star with Kannada Happy Birthday tag */
+    .shooting-overlay {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 40;
+      overflow: hidden;
+      display: none;
+    }
+    .shooting-overlay.active {
+      display: block;
+    }
+
+    .shooting-star-group {
+      position: absolute;
+      top: 14%;
+      left: -45%;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      animation: shootAcross 2.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    @keyframes shootAcross {
+      0% {
+        transform: translate3d(-10vw, 0, 0) rotate(-14deg) scale(0.85);
+        opacity: 0;
+      }
+      15% { opacity: 1; }
+      85% { opacity: 1; }
+      100% {
+        transform: translate3d(155vw, 38vh, 0) rotate(-14deg) scale(1.08);
+        opacity: 0;
+      }
+    }
+
+    .star-tail {
+      width: 110px;
+      height: 4px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, transparent, #f5c542, #ffffff);
+      box-shadow: 0 0 18px #f5c542;
+    }
+
+    .birthday-tag {
+      background: linear-gradient(135deg, #9b111e, #0d0d12);
+      border: 2px solid #f5c542;
+      color: #ffe28a;
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-weight: 800;
+      font-size: 1rem;
+      white-space: nowrap;
+      box-shadow: 0 0 24px rgba(245, 197, 66, 0.65);
+    }
+
+    /* Petals & Flowers Shower */
+    .petals-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 35;
+      overflow: hidden;
+    }
+
+    .petal {
+      position: absolute;
+      top: -40px;
+      font-size: var(--size, 22px);
+      animation: petalFall var(--dur, 4.5s) linear forwards;
+      filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.45));
+    }
+
+    @keyframes petalFall {
+      0% {
+        transform: translate3d(0, -10vh, 0) rotate(0deg);
+        opacity: 0;
+      }
+      12% { opacity: 1; }
+      100% {
+        transform: translate3d(var(--drift, 50px), 108vh, 0) rotate(540deg);
+        opacity: 0;
+      }
+    }
+
+    .screen-enter {
+      animation: fadeSlideUp 0.42s ease forwards;
+    }
+
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(16px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    video {
+      width: 100%;
+      max-height: 58dvh;
+      object-fit: contain;
+      background: #0d0d12;
+      display: block;
+    }
+  </style>
+</head>
+<body class="night-sky flex flex-col items-center justify-between min-h-dvh px-4 py-4">
+  <!-- Ambient Gold Starfield -->
+  <div id="starsLayer" class="stars-layer" aria-hidden="true"></div>
+
+  <!-- Flower & Petal Shower Layer -->
+  <div id="petalsLayer" class="petals-layer" aria-hidden="true"></div>
+
+  <!-- Shooting Star with Kannada Happy Birthday Banner -->
+  <div id="shootingOverlay" class="shooting-overlay" aria-hidden="true">
+    <div id="shootingGroup" class="shooting-star-group">
+      <div class="star-tail"></div>
+      <div class="birthday-tag">✨ ಹ್ಯಾಪಿ ಬರ್ತ್‌ಡೇ ಮಿಥು! ✦</div>
+    </div>
+  </div>
+
+  <!-- Top Bar: Music Toggle & Progress in Kannada -->
+  <header class="relative z-10 w-full max-w-md flex items-center justify-between gap-2 mb-3">
+    <button
+      id="musicToggleBtn"
+      type="button"
+      class="px-4 py-2.5 rounded-full text-sm font-bold bg-[#17141c] text-[#f5c542] border border-[#f5c542]/60 shadow-lg active:scale-95 transition"
+    >
+      🎵 ಸಂಗೀತ: ಆಫ್
+    </button>
+    <span
+      id="stepBadge"
+      class="px-3.5 py-2 rounded-full text-xs sm:text-sm font-bold bg-[#9b111e]/60 text-[#fff7e6] border border-[#f5c542]/40"
+    >
+      ಪುಟ 1 / 5
+    </span>
+  </header>
+
+  <!-- Main Mobile Card Container -->
+  <main class="relative z-10 w-full max-w-md my-auto">
+    <!-- PAGE 1: Welcome Mithu -->
+    <section id="pageWelcome" class="panel-crimson rounded-3xl p-7 text-center screen-enter">
+      <div class="text-5xl mb-3">👑</div>
+      <h1 class="text-3xl sm:text-4xl font-extrabold text-[#f5c542] tracking-wide mb-3">
+        ಸ್ವಾಗತ ಮಿಥು ..
+      </h1>
+      <p class="text-xl sm:text-2xl font-bold text-[#fff7e6] mb-7">
+        ಸರ್ಪ್ರೈಸ್ ನೋಡಬೇಕಾ?
+      </p>
+      <button
+        id="okBtn"
+        type="button"
+        class="btn-gold w-full py-4 rounded-2xl text-xl tracking-wide"
+      >
+        ಸರಿ
+      </button>
+    </section>
+
+    <!-- PAGES 2, 3, 4 & FINALE VIDEO VIEWER -->
+    <section id="pageVideo" class="panel-crimson rounded-3xl p-4 sm:p-5 text-center hidden">
+      <h2 id="videoTitle" class="text-xl sm:text-2xl font-extrabold text-[#f5c542] mb-2">
+        ಹುಟ್ಟುಹಬ್ಬದ ಶುಭಾಶಯಗಳು
+      </h2>
+      <p id="videoWish" class="text-sm sm:text-base font-semibold text-[#fff7e6]/95 leading-relaxed mb-3">
+        ನಮ್ಮ ಮುದ್ದಿನ ಮಿಥುವಿಗೆ ಹುಟ್ಟುಹಬ್ಬದ ಹಾರ್ದಿಕ ಶುಭಾಶಯಗಳು!
+      </p>
+
+      <div class="rounded-2xl overflow-hidden border-2 border-[#f5c542]/70 bg-[#0d0d12] shadow-2xl">
+        <video id="videoPlayer" playsinline controls preload="metadata"></video>
+      </div>
+
+      <!-- Error / Missing File Fallback Message in Kannada -->
+      <p id="videoErrorMsg" class="hidden mt-3 text-xs sm:text-sm text-[#ffe28a] bg-[#0d0d12]/80 border border-[#f5c542]/40 rounded-xl p-2.5">
+        ವೀಡಿಯೊ ಫೈಲ್ ಲೋಡ್ ಆಗುತ್ತಿಲ್ಲ. ದಯವಿಟ್ಟು ಫೋಲ್ಡರ್‌ನಲ್ಲಿ ಸರಿಯಾದ ವೀಡಿಯೊ ಫೈಲ್ ಇದೆ ಎಂದು ಖಚಿತಪಡಿಸಿ.
+      </p>
+
+      <!-- Next Step Buttons (shown after each video finishes) -->
+      <div id="nextActionWrap" class="mt-4 hidden">
+        <button
+          id="nextActionBtn"
+          type="button"
+          class="btn-gold w-full py-4 rounded-2xl text-lg sm:text-xl"
+        >
+          ಇನ್ನಷ್ಟು ನೋಡಬೇಕಾ
+        </button>
+      </div>
+    </section>
+
+    <!-- PAGE 5: Premium 60-30-10 Gift Box -->
+    <section id="pageGift" class="panel-crimson rounded-3xl p-6 text-center hidden">
+      <p class="text-xs font-bold uppercase tracking-widest text-[#f5c542]/80 mb-1">
+        ವಿಶೇಷ ಉಡುಗೊರೆ
+      </p>
+      <h2 class="text-2xl sm:text-3xl font-extrabold text-[#f5c542] mb-2">
+        ನಿಮಗಾಗಿ ರಾಜকೀಯ ಉಡುಗೊರೆ
+      </h2>
+      <p class="text-sm sm:text-base text-[#fff7e6]/90 mb-3">
+        ಉಡುಗೊರೆ ತೆರೆಯಲು ಗಿಫ್ಟ್ ಬಾಕ್ಸ್ ಮೇಲೆ ಒತ್ತಿರಿ
+      </p>
+
+      <div class="gift-stage">
+        <div id="giftBox3D" class="gift-3d" role="button" tabindex="0" aria-label="ಉಡುಗೊರೆ ತೆರೆಯಿರಿ">
+          <div class="gift-bow">🎀</div>
+          <div class="gift-lid"></div>
+          <div class="gift-base"></div>
+        </div>
+      </div>
+
+      <button
+        id="openGiftBtn"
+        type="button"
+        class="btn-crimson w-full py-3.5 rounded-2xl text-lg mt-2"
+      >
+        🎁 ಉಡುಗೊರೆ ತೆರೆಯಿರಿ
+      </button>
+    </section>
+
+    <!-- FINALE BLESSINGS CARD (after v1 finishes) -->
+    <section id="finaleBlessings" class="panel-crimson rounded-3xl p-6 text-center mt-4 hidden screen-enter">
+      <div class="text-4xl mb-2">🌸✨🎂</div>
+      <h3 class="text-2xl font-extrabold text-[#f5c542] mb-2">
+        ಸುಂದರ ಜೀವನವಾಗಿರಲಿ!
+      </h3>
+      <p class="text-sm sm:text-base text-[#fff7e6] leading-relaxed mb-4">
+        ನಿಮ್ಮ ಜೀವನ ಸದಾ ಸುಖ, ಶಾಂತಿ, ಆರೋಗ್ಯ, ಯಶಸ್ಸು ಮತ್ತು ಸಂತೋಷದಿಂದ ಕೂಡಿರಲಿ.
+        ಪ್ರತಿ ದಿನವೂ ಹೊಸ ನಗು ಮತ್ತು ಅಪಾರ ಪ್ರೀತಿಯಿಂದ ತುಂಬಿರಲಿ ಮಿಥು!
+      </p>
+      <button
+        id="replayAllBtn"
+        type="button"
+        class="btn-gold w-full py-3.5 rounded-2xl text-lg"
+      >
+        ↺ ಮತ್ತೆ ಮೊದಲಿನಿಂದ ನೋಡಿ
+      </button>
+    </section>
+  </main>
+
+  <!-- Subtle Collapsible File Note in Kannada -->
+  <footer class="relative z-10 w-full max-w-md mt-4 text-center">
+    
+  </footer>
+
+  <!-- Optional Background Music File -->
+  <audio id="bgAudio" src="music.mp3" loop preload="auto"></audio>
+
+  <script>
+    (function () {
+      // --- Starfield Generation ---
+      const starsLayer = document.getElementById("starsLayer");
+      for (let i = 0; i < 42; i++) {
+        const dot = document.createElement("span");
+        dot.className = "star-dot";
+        const size = (Math.random() * 2.6 + 1.2).toFixed(1);
+        dot.style.width = size + "px";
+        dot.style.height = size + "px";
+        dot.style.left = (Math.random() * 100).toFixed(2) + "%";
+        dot.style.top = (Math.random() * 100).toFixed(2) + "%";
+        dot.style.setProperty("--dur", (Math.random() * 3 + 2).toFixed(1) + "s");
+        dot.style.animationDelay = (Math.random() * 3).toFixed(1) + "s";
+        starsLayer.appendChild(dot);
+      }
+
+      // --- Cute Background Music Controller (music.mp3 + Web Audio chime fallback) ---
+      const bgAudio = document.getElementById("bgAudio");
+      const musicToggleBtn = document.getElementById("musicToggleBtn");
+      let musicWanted = false;
+      let audioCtx = null;
+      let chimeTimer = null;
+      let usingFallbackChime = false;
+
+      function startFallbackChime() {
+        try {
+          const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+          if (!AudioContextClass) return;
+          if (!audioCtx) audioCtx = new AudioContextClass();
+          if (audioCtx.state === "suspended") audioCtx.resume();
+          usingFallbackChime = true;
+          clearInterval(chimeTimer);
+
+          const notes = [523.25, 659.25, 783.99, 1046.5, 783.99, 659.25];
+          let idx = 0;
+
+          const playNote = () => {
+            if (!musicWanted || !isVideoPaused()) return;
+            const now = audioCtx.currentTime;
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = "sine";
+            osc.frequency.setValueAtTime(notes[idx % notes.length], now);
+            gain.gain.setValueAtTime(0.001, now);
+            gain.gain.exponentialRampToValueAtTime(0.04, now + 0.04);
+            gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.55);
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.start(now);
+            osc.stop(now + 0.6);
+            idx++;
+          };
+
+          playNote();
+          chimeTimer = setInterval(playNote, 620);
+        } catch (err) {
+          // Ignore audio fallback errors
+        }
+      }
+
+      function stopFallbackChime() {
+        clearInterval(chimeTimer);
+        chimeTimer = null;
+      }
+
+      function pauseBackgroundMusic() {
+        bgAudio.pause();
+        stopFallbackChime();
+      }
+
+      function resumeBackgroundMusic() {
+        if (!musicWanted || !isVideoPaused()) return;
+        if (usingFallbackChime) {
+          startFallbackChime();
+          return;
+        }
+        bgAudio.play().catch(() => {
+          startFallbackChime();
+        });
+      }
+
+      function updateMusicButtonLabel() {
+        musicToggleBtn.textContent = musicWanted ? "🎵 ಸಂಗೀತ: ಆನ್" : "🎵 ಸಂಗೀತ: ಆಫ್";
+      }
+
+      musicToggleBtn.addEventListener("click", () => {
+        musicWanted = !musicWanted;
+        updateMusicButtonLabel();
+        if (musicWanted) {
+          resumeBackgroundMusic();
+        } else {
+          pauseBackgroundMusic();
+        }
+      });
+
+      // --- Flow State & Kannada Content ---
+      const stages = {
+        v2: {
+          pageNum: "ಪುಟ 2 / 5",
+          src: "v2.mp4",
+          title: "ಹುಟ್ಟುಹಬ್ಬದ ಶುಭಾಶಯಗಳು ಮಿಥು!",
+          wish: "ನಮ್ಮ ಮುದ್ದಿನ ಕಂದನಿಗೆ ಹುಟ್ಟುಹಬ್ಬದ ಹಾರ್ದಿಕ ಶುಭಾಶಯಗಳು. ಸದಾ ನಗುತಾ ಇರು!",
+          nextLabel: "ಇನ್ನಷ್ಟು ನೋಡಬೇಕಾ",
+          nextStage: "v3"
+        },
+        v3: {
+          pageNum: "ಪುಟ 3 / 5",
+          src: "v3.mp4",
+          title: "ಅಪಾರ ಪ್ರೀತಿ ಮತ್ತು ಆಶೀರ್ವಾದ",
+          wish: "ದೇವರು ನಿನಗೆ ಉತ್ತಮ ಆರೋಗ್ಯ, ಜ್ಞಾನ ಮತ್ತು ಸಂತೋಷವನ್ನು ನೀಡಲಿ.",
+          nextLabel: "ನಿಮಗಾಗಿ ಇನ್ನೊಂದು",
+          nextStage: "v4"
+        },
+        v4: {
+          pageNum: "ಪುಟ 4 / 5",
+          src: "v4.mp4",
+          title: "ಇನ್ನೊಂದು ವಿಶೇಷ ಕ್ಷಣ",
+          wish: "ನಿನ್ನ ಕನಸುಗಳೆಲ್ಲಾ ನನಸಾಗಲಿ. ಕೊನೆಯಲ್ಲಿ ಒಂದು ಉಡುಗೊರೆ ಇದೆ!",
+          nextLabel: "ಉಡುಗೊರೆ ನೋಡಿ",
+          nextStage: "gift"
+        },
+        v1: {
+          pageNum: "ಪುಟ 5 / 5",
+          src: "v1.mp4",
+          title: "🎁 ವಿಶೇಷ ಉಡುಗೊರೆ ವೀಡಿಯೊ",
+          wish: "ಹ್ಯಾಪಿ ಬರ್ತ್‌ಡೇ ಮಿಥು! ನಮ್ಮ ಹೃದಯದ ಆಳದಿಂದ ಶುಭಾಶಯಗಳು.",
+          nextLabel: null,
+          nextStage: null
+        }
+      };
+
+      const pageWelcome = document.getElementById("pageWelcome");
+      const pageVideo = document.getElementById("pageVideo");
+      const pageGift = document.getElementById("pageGift");
+      const finaleBlessings = document.getElementById("finaleBlessings");
+      const stepBadge = document.getElementById("stepBadge");
+
+      const okBtn = document.getElementById("okBtn");
+      const videoTitle = document.getElementById("videoTitle");
+      const videoWish = document.getElementById("videoWish");
+      const videoPlayer = document.getElementById("videoPlayer");
+      const videoErrorMsg = document.getElementById("videoErrorMsg");
+      const nextActionWrap = document.getElementById("nextActionWrap");
+      const nextActionBtn = document.getElementById("nextActionBtn");
+
+      const giftBox3D = document.getElementById("giftBox3D");
+      const openGiftBtn = document.getElementById("openGiftBtn");
+      const replayAllBtn = document.getElementById("replayAllBtn");
+
+      const shootingOverlay = document.getElementById("shootingOverlay");
+      const shootingGroup = document.getElementById("shootingGroup");
+      const petalsLayer = document.getElementById("petalsLayer");
+
+      let currentStageKey = null;
+      let giftOpeningLock = false;
+
+      function isVideoPaused() {
+        return videoPlayer.paused || videoPlayer.ended;
+      }
+
+      function hideAllScreens() {
+        pageWelcome.classList.add("hidden");
+        pageVideo.classList.add("hidden");
+        pageGift.classList.add("hidden");
+        finaleBlessings.classList.add("hidden");
+      }
+
+      function playStageVideo(stageKey) {
+        const cfg = stages[stageKey];
+        if (!cfg) return;
+        currentStageKey = stageKey;
+
+        hideAllScreens();
+        pageVideo.classList.remove("hidden");
+        pageVideo.classList.remove("screen-enter");
+        void pageVideo.offsetWidth;
+        pageVideo.classList.add("screen-enter");
+
+        stepBadge.textContent = cfg.pageNum;
+        videoTitle.textContent = cfg.title;
+        videoWish.textContent = cfg.wish;
+        videoErrorMsg.classList.add("hidden");
+        nextActionWrap.classList.add("hidden");
+
+        // Strictly pause background music while v1, v2, v3, or v4 plays
+        pauseBackgroundMusic();
+
+        videoPlayer.src = cfg.src;
+        videoPlayer.load();
+        videoPlayer.play().catch(() => {
+          // Controls remain visible for manual tap if browser blocks autoplay
+        });
+      }
+
+      // Page 1 -> Page 2 (v2)
+      okBtn.addEventListener("click", () => {
+        playStageVideo("v2");
+      });
+
+      // Next button after v2 / v3 / v4
+      nextActionBtn.addEventListener("click", () => {
+        const cfg = stages[currentStageKey];
+        if (!cfg || !cfg.nextStage) return;
+        if (cfg.nextStage === "gift") {
+          showGiftPage();
+        } else {
+          playStageVideo(cfg.nextStage);
+        }
+      });
+
+      function showGiftPage() {
+        hideAllScreens();
+        pageGift.classList.remove("hidden");
+        pageGift.classList.remove("screen-enter");
+        void pageGift.offsetWidth;
+        pageGift.classList.add("screen-enter");
+
+        stepBadge.textContent = "ಉಡುಗೊರೆ";
+        giftBox3D.classList.remove("opened");
+        giftOpeningLock = false;
+        resumeBackgroundMusic();
+      }
+
+      // Video events: enforce background music pause during playback
+      videoPlayer.addEventListener("play", () => {
+        pauseBackgroundMusic();
+      });
+
+      videoPlayer.addEventListener("error", () => {
+        if (videoPlayer.getAttribute("src")) {
+          videoErrorMsg.classList.remove("hidden");
+        }
+      });
+
+      videoPlayer.addEventListener("ended", () => {
+        const cfg = stages[currentStageKey];
+        if (!cfg) return;
+
+        if (currentStageKey === "v1") {
+          finaleBlessings.classList.remove("hidden");
+          resumeBackgroundMusic();
+          return;
+        }
+
+        if (cfg.nextLabel) {
+          nextActionBtn.textContent = cfg.nextLabel;
+          nextActionWrap.classList.remove("hidden");
+        }
+        resumeBackgroundMusic();
+      });
+
+      // --- Flower & Petal Shower ---
+      function triggerPetalShower() {
+        const blossoms = ["🌸", "🌺", "🌹", "🌼", "✨", "💮"];
+        for (let i = 0; i < 34; i++) {
+          const petal = document.createElement("span");
+          petal.className = "petal";
+          petal.textContent = blossoms[i % blossoms.length];
+          petal.style.left = (Math.random() * 100).toFixed(2) + "%";
+          petal.style.setProperty("--size", (Math.random() * 14 + 18).toFixed(0) + "px");
+          petal.style.setProperty("--dur", (Math.random() * 2.4 + 3.2).toFixed(2) + "s");
+          petal.style.setProperty("--drift", ((Math.random() - 0.5) * 160).toFixed(0) + "px");
+          petal.style.animationDelay = (Math.random() * 1.1).toFixed(2) + "s";
+          petalsLayer.appendChild(petal);
+
+          setTimeout(() => petal.remove(), 5600);
+        }
+      }
+
+      // --- Shooting Star + Happy Birthday Tag + Petals -> v1 ---
+      function openGiftAndPlayV1() {
+        if (giftOpeningLock) return;
+        giftOpeningLock = true;
+        pauseBackgroundMusic();
+
+        giftBox3D.classList.add("opened");
+
+        // Restart shooting star animation
+        shootingOverlay.classList.add("active");
+        shootingGroup.style.animation = "none";
+        void shootingGroup.offsetWidth;
+        shootingGroup.style.animation = "";
+
+        triggerPetalShower();
+
+        setTimeout(() => {
+          shootingOverlay.classList.remove("active");
+          playStageVideo("v1");
+          triggerPetalShower();
+        }, 1850);
+      }
+
+      giftBox3D.addEventListener("click", openGiftAndPlayV1);
+      giftBox3D.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          openGiftAndPlayV1();
+        }
+      });
+      openGiftBtn.addEventListener("click", openGiftAndPlayV1);
+
+      replayAllBtn.addEventListener("click", () => {
+        videoPlayer.pause();
+        videoPlayer.removeAttribute("src");
+        currentStageKey = null;
+        hideAllScreens();
+        pageWelcome.classList.remove("hidden");
+        stepBadge.textContent = "ಪುಟ 1 / 5";
+        resumeBackgroundMusic();
+      });
+    })();
+  </script>
+</body>
+</html>
